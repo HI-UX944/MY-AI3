@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-light: #F8FAFC;
+  --color-dark: #0F172A;
+  --color-primary: #3B82F6;
+  --color-primary-hover: #2563EB;
+  --text-light: #1E293B;
+  --text-dark: #F1F5F9;
+}
+
+[data-theme="day"] {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --border-color: #E2E8F0;
+  --card-bg: #FFFFFF;
+  --card-hover: #F1F5F9;
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+[data-theme="night"] {
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --border-color: #334155;
+  --card-bg: #1E293B;
+  --card-hover: #334155;
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+}
+
+* {
+  font-family: 'Cairo', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  direction: rtl;
+}
+
+/* Theme classes */
+.theme-bg {
+  background-color: var(--bg-primary);
+}
+
+.theme-bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-border {
+  border-color: var(--border-color);
+}
+
+.theme-card {
+  background-color: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.theme-card-hover:hover {
+  background-color: var(--card-hover);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-primary-hover {
+  background-color: var(--color-primary-hover);
+}
+
+.border-primary {
+  border-color: var(--color-primary);
+}
+
+/* Component styles */
+.input-field {
+  @apply w-full px-4 py-3 rounded-xl theme-card theme-border border-2 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all duration-300 theme-text placeholder:theme-text-secondary;
+}
+
+.button-primary {
+  @apply px-6 py-3 rounded-xl bg-primary text-white font-semibold hover:bg-primary-hover transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 active:scale-95;
+}
+
+.button-secondary {
+  @apply px-6 py-3 rounded-xl theme-border border-2 theme-text font-semibold theme-card hover:theme-card-hover transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95;
+}
+
+.consultation-card {
+  @apply p-6 rounded-2xl theme-border border-2 theme-card transition-all duration-300 hover:shadow-xl hover:scale-105 text-right cursor-pointer relative overflow-hidden;
+}
+
+.consultation-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--color-primary)/5, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.consultation-card:hover::before {
+  opacity: 1;
+}
+
+.consultation-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.consultation-card:hover .card-title {
+  color: var(--color-primary);
+}
+
+/* Chat styles */
+.chat-container {
+  @apply flex flex-col h-96 theme-card rounded-2xl border-2 theme-border overflow-hidden;
+}
+
+.chat-messages {
+  @apply flex-1 overflow-y-auto p-4 space-y-4;
+}
+
+.message-user {
+  @apply bg-primary text-white rounded-2xl rounded-br-md px-4 py-3 mr-auto max-w-xs shadow-lg;
+}
+
+.message-assistant {
+  @apply theme-bg-secondary theme-text rounded-2xl rounded-bl-md px-4 py-3 ml-auto max-w-xs shadow-lg;
+}
+
+.chat-input {
+  @apply flex gap-2 p-4 theme-border border-t-2;
+}
+
+/* Modal styles */
+.modal-backdrop {
+  @apply fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50;
+}
+
+.modal-content {
+  @apply theme-card rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+  40%, 43% { transform: translate3d(0, -8px, 0); }
+  70% { transform: translate3d(0, -4px, 0); }
+  90% { transform: translate3d(0, -2px, 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-in {
+  animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-bounce-gentle {
+  animation: bounce 1s ease-in-out;
+}
+
+/* Sound wave animation */
+@keyframes soundWave {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.5); }
+}
+
+.sound-wave {
+  @apply w-1 h-4 bg-primary rounded-full mx-0.5;
+  animation: soundWave 1s ease-in-out infinite;
+}
+
+.sound-wave:nth-child(2) { animation-delay: 0.1s; }
+.sound-wave:nth-child(3) { animation-delay: 0.2s; }
+.sound-wave:nth-child(4) { animation-delay: 0.3s; }
+
+/* Typing indicator */
+.typing-indicator {
+  @apply flex items-center gap-1 p-3;
+}
+
+.typing-dot {
+  @apply w-2 h-2 bg-primary rounded-full;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-10px); opacity: 1; }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  body { font-size: 14px; }
+  .consultation-card { padding: 1rem; }
+  .modal-content { margin: 1rem; }
+  .chat-container { height: 24rem; }
+}
+
+/* Smooth transitions for all elements */
+* {
+  transition-property: color, background-color, border-color, transform, box-shadow, opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-hover);
+}
